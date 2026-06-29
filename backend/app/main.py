@@ -1,3 +1,4 @@
+# main.py
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
@@ -9,6 +10,7 @@ from app.routers import auth, mtc, orders, attest
 import os
 
 from fastapi.middleware.cors import CORSMiddleware
+from app.utils.sharepoint import download_file
 
 Base.metadata.create_all(bind=engine)
 
@@ -37,8 +39,32 @@ def root():
 # public verify endpoint no login needed
 # customer view
 # --------------------------------------------------
+# @app.get("/verify/{verification_uuid}")
+# def verify_certificate(
+#     verification_uuid: UUID,
+#     db: Session = Depends(get_db)
+# ):
+#     cert = db.query(AttestedCertificate).filter(
+#         AttestedCertificate.verification_uuid == verification_uuid
+#     ).first()
+
+#     if not cert:
+#         raise HTTPException(status_code=404, detail="Invalid certificate")
+
+#     if not os.path.exists(cert.attested_file_key):
+#         raise HTTPException(status_code=404, detail="Attested PDF not found")
+
+#     with open(cert.attested_file_key, "rb") as f:
+#         pdf_bytes = f.read()
+
+#     return Response(
+#         content=pdf_bytes,
+#         media_type="application/pdf",
+#         headers={"Content-Disposition": "inline"}
+#     )
+
 @app.get("/verify/{verification_uuid}")
-def verify_certificate(
+async def verify_certificate(
     verification_uuid: UUID,
     db: Session = Depends(get_db)
 ):
@@ -49,11 +75,10 @@ def verify_certificate(
     if not cert:
         raise HTTPException(status_code=404, detail="Invalid certificate")
 
-    if not os.path.exists(cert.attested_file_key):
+    try:
+        pdf_bytes = await download_file(cert.attested_file_key)
+    except Exception:
         raise HTTPException(status_code=404, detail="Attested PDF not found")
-
-    with open(cert.attested_file_key, "rb") as f:
-        pdf_bytes = f.read()
 
     return Response(
         content=pdf_bytes,

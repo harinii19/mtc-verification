@@ -1,3 +1,4 @@
+// Login.jsx
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import API from '../api'
@@ -15,7 +16,7 @@ export default function Login() {
     try {
       const res = await API.post('/auth/login', { username, password })
       localStorage.setItem('token', res.data.access_token)
-      navigate('/dashboard')
+      navigate('/invoices')
     } catch (err) {
       setError('Invalid username or password')
     } finally {

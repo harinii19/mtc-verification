@@ -1,3 +1,4 @@
+# auth.py
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
@@ -6,6 +7,7 @@ from jose import jwt
 from datetime import datetime, timedelta
 from app.database import get_db
 from app.models import AdminUser
+from app.core.auth import SECRET_KEY, ALGORITHM
 import os
 from dotenv import load_dotenv
 
@@ -13,8 +15,8 @@ load_dotenv()
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = "HS256"
+# SECRET_KEY = os.getenv("SECRET_KEY")
+# ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60  #1 hour
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

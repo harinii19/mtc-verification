@@ -1,7 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
-import MTCDetail from './pages/MTCDetail'
+import InvoiceList from './pages/InvoiceList'
+import CreateInvoice from './pages/CreateInvoice'
+import InvoiceDetail from './pages/InvoiceDetail'
+import ItemEntry from './pages/ItemEntry'
+import ProtectedRoute from './ProtectedRoute'
 
 function App() {
   return (
@@ -9,8 +12,25 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/mtc/:id" element={<MTCDetail />} />
+
+        <Route
+          path="/invoices"
+          element={<ProtectedRoute><InvoiceList /></ProtectedRoute>}
+        />
+        <Route
+          path="/invoices/new"
+          element={<ProtectedRoute><CreateInvoice /></ProtectedRoute>}
+        />
+        <Route
+          path="/invoices/:invoiceId"
+          element={<ProtectedRoute><InvoiceDetail /></ProtectedRoute>}
+        />
+        <Route
+          path="/mtc/:mtcId"
+          element={<ProtectedRoute><ItemEntry /></ProtectedRoute>}
+        />
+
+        {/* Verify page goes here later — public, no ProtectedRoute wrapper */}
       </Routes>
     </BrowserRouter>
   )

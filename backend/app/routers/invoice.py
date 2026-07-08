@@ -76,7 +76,7 @@ def list_invoices(
         else:
             parts = []
             if attested:
-                parts.append(f"{attested} Attested")
+                parts.append(f"{attested} Endorsed")
             if pending:
                 parts.append(f"{pending} Pending")
             summary = f"{total} MTC{'s' if total != 1 else ''} — " + ", ".join(parts)

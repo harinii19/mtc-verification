@@ -79,11 +79,11 @@ export default function InvoiceDetail() {
       if (status === 401) {
         navigate('/login');
       } else if (status === 410) {
-        alert('Attested file is missing from SharePoint.');
+        alert('Endorsed file is missing from SharePoint.');
       } else if (err.message === 'INVALID_FILE_TYPE') {
         alert('Security Error: Received an invalid file format.');
       } else {
-        alert('Failed to load attested PDF.');
+        alert('Failed to load endorsed PDF.');
       }
     } finally {
       // Release the temporary Blob URL after giving the browser time
@@ -247,7 +247,7 @@ export default function InvoiceDetail() {
                           : styles.badgePending
                       }
                     >
-                      {mtc.status}
+                      {mtc.status?.toLowerCase() === 'attested' ? 'Endorsed' : mtc.status}
                     </span>
                   </td>
                   <td style={styles.td}>
@@ -275,7 +275,7 @@ export default function InvoiceDetail() {
                           style={styles.viewBtn}
                           onClick={() => handleViewAttested(mtc.id)}
                         >
-                          View Attested
+                          View Endorsement
                         </button>
                       ) : (
                         <button
@@ -283,7 +283,7 @@ export default function InvoiceDetail() {
                           onClick={() => navigate(`/mtc/${mtc.id}`)}
                           disabled={mtc.status?.toLowerCase() === 'attested'}
                         >
-                          Attest
+                          Endorse
                         </button>
                       )}
                     </div>

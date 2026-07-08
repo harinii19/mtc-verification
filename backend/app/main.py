@@ -73,14 +73,18 @@ from app.routers import auth, mtc, invoice, attest
 from app.utils.sharepoint import download_file, SharePointFileNotFound
 
 from fastapi.middleware.cors import CORSMiddleware
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="MTC Verification System")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[FRONTEND_URL],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

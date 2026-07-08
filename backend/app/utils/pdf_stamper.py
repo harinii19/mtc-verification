@@ -138,6 +138,7 @@
 #     with open(output_path, "wb") as f:
 #         writer.write(f)
 
+# .................
 # pdf_stamper.py
 import io
 from typing import List, Dict
@@ -182,6 +183,7 @@ def _draw_label_value(c, x, y, label, value, label_font="Times-Bold", value_font
     label_width = c.stringWidth(label, label_font, size)
     c.setFont(value_font, size)
     c.drawString(x + label_width, y, str(value))
+# .................
 
 
 # # --------------------------------------------------
@@ -340,6 +342,8 @@ def _draw_label_value(c, x, y, label, value, label_font="Times-Bold", value_font
 #         c.setFont("Times-Roman", 6)
 #         c.drawString(text_area_width * 0.85, text_y, "QC Verified — Wootz Metal Solutions")
 
+
+# ............
 def _draw_logo(c, footer_height):
     """Bottom-left logo only."""
     logo_h = footer_height * 0.30
@@ -450,6 +454,7 @@ def create_footer_pdf(
     c.save()
     packet.seek(0)
     return packet.read()
+# ...............
 
 # def create_footer_pdf(
 #     customer_name: str,
@@ -567,6 +572,8 @@ def create_footer_pdf(
 #     c.save()
 #     packet.seek(0)
 #     return packet.read()
+
+# ...................
 def create_summary_sheet(
     invoice_no: str,
     invoice_date: str,
@@ -639,7 +646,7 @@ def create_summary_sheet(
     c.save()
     packet.seek(0)
     return packet.read()
-
+# ................
 
 # --------------------------------------------------
 # Main entry point — called by attest.py
@@ -770,6 +777,7 @@ def create_summary_sheet(
 #     output_buffer.seek(0)
 #     return output_buffer.read()
 
+# .....................
 def stamp_pdf(
     input_bytes: bytes,
     invoice_no: str,
@@ -843,3 +851,5 @@ def stamp_pdf(
     writer.write(output_buffer)
     output_buffer.seek(0)
     return output_buffer.read()
+# ....................
+
